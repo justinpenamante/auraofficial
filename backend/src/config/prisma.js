@@ -12,6 +12,10 @@ const adapter = new PrismaMariaDb({
   database: decodeURIComponent(databaseUrl.pathname.replace(/^\//, "")),
   ssl: true,
   connectionLimit: 5,
+  logger: {
+    error: (error) => console.error("[DATABASE ERROR]", error),
+    network: (info) => console.error("[DATABASE NETWORK]", info),
+  },
 });
 
 export const prisma = new PrismaClient({ adapter });
