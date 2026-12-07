@@ -33,7 +33,7 @@ import Settings from "@/pages/Settings";
 
 export default function App() {
   return (
-    <BrowserRouter basename="/AURA">
+    <BrowserRouter basename="/auraofficial">
       <AuthProvider>
         <ClassProvider>
           <TemplateProvider>
