@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 
 export default defineConfig({
-  base: "/AURA/",
+  base: "/auraofficial/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
