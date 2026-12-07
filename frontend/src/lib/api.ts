@@ -1,6 +1,6 @@
 const configuredApiUrl = import.meta.env.VITE_API_URL;
 const API_URL = (
-  configuredApiUrl || (import.meta.env.DEV ? "http://localhost:5001" : "")
+  configuredApiUrl || (import.meta.env.DEV ? "https://auraofficial-fxa1.onrender.com" : "")
 ).replace(/\/$/, "");
 
 export async function apiRequest<T>(
