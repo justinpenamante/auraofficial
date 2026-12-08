@@ -28,6 +28,26 @@ app.get("/health", (_req, res) => {
 
 app.use("/api/auth", authRoutes);
 
+app.get("/api/test-db", async (_req, res) => {
+  try {
+    const result = await prisma.$queryRaw`SELECT 1 AS connected`;
+
+    res.json({
+      success: true,
+      message: "Database connection successful!",
+      result,
+    });
+  } catch (error) {
+    console.error("[DATABASE TEST FAILED]", error.message);
+
+    res.status(500).json({
+      success: false,
+      message: "Database connection failed.",
+      error: error.message,
+    });
+  }
+});
+
 app.use((error, _req, res, _next) => {
   console.error("========== BACKEND ERROR ==========");
   console.error(error);
