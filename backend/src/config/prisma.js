@@ -15,17 +15,17 @@ const adapter = new PrismaMariaDb({
   connectionLimit: 5,
   connectTimeout: 10000,
   logger: {
-  error: (error) =>
-    console.error("[DATABASE ERROR]", inspect(error, {
-      depth: null,
-      colors: false,
-    })),
-  network: (info) =>
-    console.error("[DATABASE NETWORK]", inspect(info, {
-      depth: null,
-      colors: false,
-    })),
-},
+    error: (error) =>
+      console.error(
+        "[DATABASE ERROR]",
+        inspect(error, { depth: null, colors: false })
+      ),
+    network: (info) =>
+      console.error(
+        "[DATABASE NETWORK]",
+        inspect(info, { depth: null, colors: false })
+      ),
+  },
 });
 
 export const prisma = new PrismaClient({ adapter });
