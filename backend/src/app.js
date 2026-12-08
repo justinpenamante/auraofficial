@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import authRoutes from "./routes/auth.routes.js";
+import { prisma } from "./config/prisma.js";
 
 const app = express();
 
